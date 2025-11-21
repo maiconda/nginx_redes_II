@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  webserver:
+    image: nginx:latest
+    container_name: nginx-angelcorp
+    ports:
+      # Mapeamento: "PortaPC : PortaContainer"
+      # O lab pede suporte a HTTP (80), HTTPS (443) e Porta Alternativa (8080)
+      # Se a porta 80/443 do seu PC estiver ocupada, mude o lado esquerdo (ex: 8000:80)
+      - "7777:80"
+      - "8888:443"
+      - "9999:8080"
+    volumes:
+      # Mapeamos nossas configs locais para dentro do container [cite: 118]
+      - ./conf.d:/etc/nginx/conf.d
+      # Mapeamos nosso conteúdo HTML [cite: 119]
+      - ./html:/usr/share/nginx/html
+      # Mapeamos os logs para monitorar aqui de fora [cite: 120]
+      - ./logs:/var/log/nginx
+    restart: always
